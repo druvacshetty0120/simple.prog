@@ -1,0 +1,40 @@
+git init
+git add .
+git commit -m "Add initial program files"
+git branch -M main
+git remote add origin https://github.com/druvacshetty0120/simple.prog.git
+git pull origin main --rebase
+git push -u origin main
+
+  import requests
+
+OWNER = "druvacshetty0120"
+REPO = "simple.prog"
+BASE_URL = f"https://api.github.com/repos/{OWNER}/{REPO}"
+
+# Fetch repository metadata
+repo_info = requests.get(BASE_URL).json()
+print(f"Repository: {repo_info.get('full_name')}")
+print(f"Visibility: {repo_info.get('visibility')}")
+print(f"Default Branch: {repo_info.get('default_branch')}")
+print(f"Stars: {repo_info.get('stargazers_count')} | Forks: {repo_info.get('forks_count')}")
+
+# Fetch files in the root directory
+contents = requests.get(f"{BASE_URL}/contents").json()
+print("\nFiles in root:")
+for item in contents:
+    print(f"- {item['name']} ({item['type']}) -> {item['html_url']}")
+
+  from github import Github
+
+# Replace with your Personal Access Token (PAT)
+g = Github("YOUR_GITHUB_PERSONAL_ACCESS_TOKEN")
+repo = g.get_repo("druvacshetty0120/simple.prog")
+
+# Example: Create and push a new Python file directly
+file_path = "hello.py"
+commit_message = "Add hello.py via automation script"
+code_content = 'print("Hello from simple.prog!")\n'
+
+repo.create_file(file_path, commit_message, code_content, branch="main")
+print(f"Successfully created {file_path} in {repo.full_name}")
